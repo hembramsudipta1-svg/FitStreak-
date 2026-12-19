@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStreak - Activity Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">Fit<span>Streak</span></div>
+        <p>Your daily activity companion</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#add-activity">Add Activity</a>
+        <a href="#history">History</a>
+        <a href="#weekly-report">Weekly Report</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="section">
+            <h2>Dashboard</h2>
+            <p class="section-description">
+                Keep track of your daily movement and progress.
+            </p>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Today's Minutes</h3>
+                    <p id="todayMinutes">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>This Week</h3>
+                    <p id="weeklyMinutes">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Activities</h3>
+                    <p id="totalActivities">0</p>
+                </div>
+            </div>
+
+            <div class="goal-card">
+                <h3>Weekly Activity Goal</h3>
+
+                <label for="weeklyGoal">Set your goal (minutes):</label>
+                <div class="goal-input">
+                    <input
+                        type="number"
+                        id="weeklyGoal"
+                        min="1"
+                        placeholder="Example: 150"
+                    >
+                    <button id="saveGoalBtn">Save Goal</button>
+                </div>
+
+                <p id="goalProgressText">0 / 150 minutes</p>
+
+                <div class="progress-bar">
+                    <div id="goalProgressBar"></div>
+                </div>
+            </div>
+
+            <div class="alerts-card">
+                <h3>Smart Alerts</h3>
+                <p id="inactivityAlert">
+                    Your activity reminder will appear here.
+                </p>
+                <p id="goalAlert">
+                    Your weekly goal update will appear here.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- Add Activity -->
+        <section id="add-activity" class="section">
+            <h2>Add Activity</h2>
+            <p class="section-description">
+                Record your daily activities.
+            </p>
+
+            <form id="activityForm">
+
+                <label for="activityDate">Date</label>
+                <input type="date" id="activityDate" required>
+
+                <label for="activityType">Activity Category</label>
+                <select id="activityType" required>
+                    <option value="">Select an activity</option>
+                    <option value="Walking">Walking</option>
+                    <option value="Running">Running</option>
+                    <option value="Cycling">Cycling</option>
+                    <option value="Yoga">Yoga</option>
+                    <option value="Dancing">Dancing</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Gym">Gym</option>
+                </select>
+
+                <label for="activityMinutes">Duration (minutes)</label>
+                <input
+                    type="number"
+                    id="activityMinutes"
+                    min="1"
+                    step="1"
+                    placeholder="Enter minutes"
+                    required
+                >
+
+                <label for="energyLevel">Energy After Activity</label>
+                <select id="energyLevel" required>
+                    <option value="">Select your energy level</option>
+                    <option value="1">1 - Very Low</option>
+                    <option value="2">2 - Low</option>
+                    <option value="3">3 - Normal</option>
+                    <option value="4">4 - Good</option>
+                    <option value="5">5 - Excellent</option>
+                </select>
+
+                <label for="activityNote">Note (Optional)</label>
+                <textarea
+                    id="activityNote"
+                    rows="3"
+                    placeholder="Write something about your activity..."
+                ></textarea>
+
+                <button type="submit" id="submitBtn">
+                    Save Activity
+                </button>
+
+            </form>
+        </section>
+
+
+        <!-- Activity History -->
+        <section id="history" class="section">
+            <h2>Activity History</h2>
+            <p class="section-description">
+                View, search, edit and delete your activities.
+            </p>
+
+            <div class="filter-container">
+
+                <label for="filterCategory">Filter by Category</label>
+                <select id="filterCategory">
+                    <option value="All">All Activities</option>
+                    <option value="Walking">Walking</option>
+                    <option value="Running">Running</option>
+                    <option value="Cycling">Cycling</option>
+                    <option value="Yoga">Yoga</option>
+                    <option value="Dancing">Dancing</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Gym">Gym</option>
+                </select>
+
+                <label for="startDate">Start Date</label>
+                <input type="date" id="startDate">
+
+                <label for="endDate">End Date</label>
+                <input type="date" id="endDate">
+
+                <label for="searchActivity">Search Activity</label>
+                <input
+                    type="text"
+                    id="searchActivity"
+                    placeholder="Search category or note..."
+                >
+
+                <button type="button" id="clearFiltersBtn">
+                    Clear Filters
+                </button>
+
+            </div>
+
+            <div id="historyList">
+                <p class="empty-message">
+                    No activities recorded yet.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- Weekly Report -->
+        <section id="weekly-report" class="section">
+            <h2>Weekly Report</h2>
+            <p class="section-description">
+                Understand your activity throughout the week.
+            </p>
+
+            <div class="report-card">
+                <h3>Weekly Active Minutes</h3>
+                <p id="reportTotalMinutes">0 minutes</p>
+            </div>
+
+            <div class="chart-card">
+                <h3>Activity Chart</h3>
+                <div id="weeklyChart">
+                    <p class="empty-message">
+                        Your weekly chart will appear here.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 FitStreak | Stay Active, Stay Consistent!</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
